@@ -1,13 +1,19 @@
-class Solution:
-    def longestConsecutive(self, nums: list[int]) -> int:
-        nums = set(nums)
-        res = 0
-        for num in nums:
-            if num-1 not in nums:
-                streak = 1
-                curr = num
-                while curr+1 in nums:
-                    streak+=1
-                    curr+=1
-                res = max(res, streak)
-        return res
+class Solution {
+public:
+    int longestConsecutive(vector<int>& nums) {
+        if(nums.empty()) return 0;
+        int res = 0;
+        unordered_set<int> arr(nums.begin(),nums.end());
+        for(auto num:arr){
+            if(arr.find(num-1)==arr.end()){
+                int streak=1, curr=num;
+                while(arr.find(curr+1)!= arr.end()) {
+                    curr++;
+                    streak++;
+                }
+                res=max(res,streak);
+            }
+        }
+        return res;
+    }
+};
